@@ -25,6 +25,7 @@ No service. Consumers install via `pip_url: git+https://...#subdirectory=<plugin
 - Changelogs: plugin-only changes go in that plugin's `CHANGELOG.md`; root tooling, CI and docs
   go in the root `CHANGELOG.md` under `## YYYY-MM-DD` (see `.claude/rules/conventions.md`).
 - Tests: for any test work, follow `.claude/skills/testing-standards`.
+- **Pull requests: always raise them as draft** (`gh pr create --draft`), and only mark one ready for review when the person you're working for says the work is done. Then follow **PR review flow** in [CONTEXT.md](CONTEXT.md) under **CI/CD**.
 
 ## Gotchas
 - The repo is public: never commit credentials or real config values.

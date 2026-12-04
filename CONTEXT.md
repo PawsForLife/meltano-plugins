@@ -35,6 +35,8 @@ advisory for now. Reference: [Pet Circle commit-message linting](https://petcirc
   Jira key, e.g. `feat: add campaigns stream (DNA-9537)` (decision (b) from DNA-9910).
   A PR-title lint is not wired up (out of scope for this rollout).
 
+- **PR review flow**: Raise PRs as draft and push freely - mark ready for review only when done. CodeRabbit auto-reviews a PR once at most, so comment `@coderabbitai review` on the PR after your final push, before asking for approval.
+
 ## Notes / deferred
 
 - `loaders/target-gcs/.pre-commit-config.yaml` is a second, nested pre-commit config
