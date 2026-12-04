@@ -24,6 +24,7 @@ No service. Consumers install via `pip_url: git+https://...#subdirectory=<plugin
   hook and CI `commitlint.yaml`. Merges use the PR title, so it lands in history. Never `--no-verify`.
 - Changelogs: plugin-only changes go in that plugin's `CHANGELOG.md`; root tooling, CI and docs
   go in the root `CHANGELOG.md` under `## YYYY-MM-DD` (see `.claude/rules/conventions.md`).
+- Tests: for any test work, follow `.claude/skills/testing-standards`.
 
 ## Gotchas
 - The repo is public: never commit credentials or real config values.
