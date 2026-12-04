@@ -84,7 +84,7 @@ meltano-plugins/
 ├── _features/                    # Feature request artifacts ({features_dir})
 ├── _bugs/                        # Bug investigation artifacts ({bugs_dir}); created when needed
 ├── _archive/                     # Completed feature/bug artifacts ({archive_dir})
-├── .cursor/                      # Cursor rules, workflows, agents, skills
+├── .claude/                      # Claude rules, skills, agents, settings
 │   ├── CONVENTIONS.md            # Path placeholders, Git
 │   ├── rules/
 │   ├── workflows/
@@ -97,7 +97,7 @@ meltano-plugins/
 └── CHANGELOG.md
 ```
 
-Placeholders `{context_docs_dir}`, `{features_dir}`, `{bugs_dir}`, `{archive_dir}` are defined in `.cursor/CONVENTIONS.md` (defaults: `docs/AI_CONTEXT`, `_features`, `_bugs`, `_archive`). **Test layout**: target-gcs uses `tests/unit/` mirroring source path (`tests/unit/paths/`, `tests/unit/helpers/`), plus `tests/unit/fixtures/` and top-level `test_target.py`/`test_sinks.py`; restful-api-tap uses a flat `tests/` with `test_*.py` per module. See CONVENTIONS for `test_{module}.py` naming and `conftest.py`/`files/` usage.
+Placeholders `{context_docs_dir}`, `{features_dir}`, `{bugs_dir}`, `{archive_dir}` are defined in `.claude/rules/conventions.md` (defaults: `docs/AI_CONTEXT`, `_features`, `_bugs`, `_archive`). **Test layout**: target-gcs uses `tests/unit/` mirroring source path (`tests/unit/paths/`, `tests/unit/helpers/`), plus `tests/unit/fixtures/` and top-level `test_target.py`/`test_sinks.py`; restful-api-tap uses a flat `tests/` with `test_*.py` per module. See CONVENTIONS for `test_{module}.py` naming and `conftest.py`/`files/` usage.
 
 ---
 
