@@ -39,7 +39,7 @@
 ## Testing & TDD
 
 - **Location**: All tests live under `tests/`. Files: `test_tap.py`, `test_streams.py`, `test_utils.py`, `test_core.py`, `test_404_end_of_stream.py`. Shared fixtures and helpers (e.g. `config()`, `json_resp()`, `url_path()`, `setup_api()`) are in `tests/test_streams.py` and reused by other test modules.
-- **TDD**: Per `.cursor/rules/development_practices.mdc`, write a failing test first, then implement until it passes. All tests must be able to fail (valid tests) and must pass before a task is complete (regression gate).
+- **TDD**: Per `.claude/rules/development_practices.md`, write a failing test first, then implement until it passes. All tests must be able to fail (valid tests) and must pass before a task is complete (regression gate).
 - **Black-box style**: Tests assert on observable outcomes only: returned records, stream schema, stream attributes. They do not assert on call counts, log lines, or internal function calls. For exceptions, use `pytest.raises(...)` and assert the expected exception type (e.g. `FatalAPIError` in `tests/test_404_end_of_stream.py`).
 - **HTTP mocking**: Use `requests_mock` (e.g. `requests_mock.get(url_path(), json=json_resp())`). For pagination or 404 behaviour, use `additional_matcher` to distinguish first vs next-page requests and set `status_code`/`json` per matcher. See `test_404_end_of_stream.py` for 404-on-next-page vs initial-404.
 - **Standard tap tests**: `tests/test_core.py` uses `get_tap_test_class(RestfulApiTap, config=config())` from `singer_sdk.testing` with `requests_mock` to run the SDK’s standard tap test suite.

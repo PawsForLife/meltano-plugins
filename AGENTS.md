@@ -23,7 +23,7 @@ No service. Consumers install via `pip_url: git+https://...#subdirectory=<plugin
   `feat(tap-talon-one): add campaigns stream (DNA-9537)`. Checked by the gitlint `commit-msg`
   hook and CI `commitlint.yaml`. Merges use the PR title, so it lands in history. Never `--no-verify`.
 - Changelogs: plugin-only changes go in that plugin's `CHANGELOG.md`; root tooling, CI and docs
-  go in the root `CHANGELOG.md` under `## YYYY-MM-DD` (see `.cursor/CONVENTIONS.md`).
+  go in the root `CHANGELOG.md` under `## YYYY-MM-DD` (see `.claude/rules/conventions.md`).
 
 ## Gotchas
 - The repo is public: never commit credentials or real config values.
