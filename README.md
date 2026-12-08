@@ -111,7 +111,7 @@ This repo enforces [Conventional Commits](https://www.conventionalcommits.org/en
 - **Local:** a `commit-msg` gitlint hook rejects non-conventional messages (installed by `./install.sh`; config in `.gitlint`).
 - **PR titles:** merges use `PR_TITLE`, so the PR title lands in history — write it in Conventional Commits form with a trailing key, e.g. `feat: add campaigns stream (DNA-9537)`.
 
-See [Pet Circle commit-message linting](https://petcircle.atlassian.net/wiki/spaces/TEC/pages/2786427719) and `.cursor/commands/commit.md`.
+See [Pet Circle commit-message linting](https://petcircle.atlassian.net/wiki/spaces/TEC/pages/2786427719) and `.claude/skills/commit/SKILL.md`.
 
 ---
 

@@ -50,7 +50,6 @@ restful-api-tap/
 │   └── schema.json
 ├── docs/
 │   └── AI_CONTEXT/              # AI context docs (this file, quick ref, patterns)
-├── .cursor/                     # Rules, skills, workflows, conventions
 ├── .github/                     # CI (ci.yml, releases.yml), CODEOWNERS, dependabot
 ├── config.sample.json           # Sample tap config
 ├── pyproject.toml               # Build, deps, scripts, ruff, mypy
@@ -59,7 +58,7 @@ restful-api-tap/
 └── meltano.yml                  # Meltano plugin definition
 ```
 
-Per `.cursor/CONVENTIONS.md`: `{context_docs_dir}` = `docs/AI_CONTEXT`; `{features_dir}` = `_features`, `{bugs_dir}` = `_bugs`, `{archive_dir}` = `_archive` (if used).
+Per the repo-root `.claude/rules/conventions.md`: `{context_docs_dir}` = `docs/AI_CONTEXT`; `{features_dir}` = `_features`, `{bugs_dir}` = `_bugs`, `{archive_dir}` = `_archive` (if used).
 
 ---
 

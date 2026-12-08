@@ -32,7 +32,7 @@ uv run mypy target_gcs
 
 ## Create and run tests
 
-Create tests in the package-root `tests/` directory. Test layout follows repo conventions: tests live under `tests/unit/` mirroring the source path (see `.cursor/rules/development_practices.mdc` or repo CONVENTIONS). Then run:
+Create tests in the package-root `tests/` directory. Test layout follows repo conventions: tests live under `tests/unit/` mirroring the source path (see `.claude/rules/development_practices.md` or `.claude/rules/conventions.md`). Then run:
 
 ```bash
 uv run pytest

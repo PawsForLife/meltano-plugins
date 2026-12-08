@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-04
+
+### Added
+
+- **Testing standard** — `.claude/skills/testing-standards`; `AGENTS.md` points to it for test work.
+
+### Changed
+
+- **Agent config** — `.cursor/` rules, agents, skills, commands and workflows moved to `.claude/` (Claude Code is the only agent).
+
 ## 2026-10-02
 
 ### Changed

@@ -22,8 +22,12 @@ No service. Consumers install via `pip_url: git+https://...#subdirectory=<plugin
 - Commits and PR titles: Conventional Commits with a trailing key, e.g.
   `feat(tap-talon-one): add campaigns stream (DNA-9537)`. Checked by the gitlint `commit-msg`
   hook and CI `commitlint.yaml`. Merges use the PR title, so it lands in history. Never `--no-verify`.
+- **Pull requests: always raise them as draft** (`gh pr create --draft`), and only mark one
+  ready for review when the person you're working for says the work is done. Then follow
+  **PR review flow** in [CONTEXT.md](CONTEXT.md) under **CI/CD**.
 - Changelogs: plugin-only changes go in that plugin's `CHANGELOG.md`; root tooling, CI and docs
-  go in the root `CHANGELOG.md` under `## YYYY-MM-DD` (see `.cursor/CONVENTIONS.md`).
+  go in the root `CHANGELOG.md` under `## YYYY-MM-DD` (see `.claude/rules/conventions.md`).
+- Tests: for any test work, follow `.claude/skills/testing-standards`.
 
 ## Gotchas
 - The repo is public: never commit credentials or real config values.
