@@ -23,6 +23,7 @@ No service. Consumers install via `pip_url: git+https://...#subdirectory=<plugin
   `feat(tap-talon-one): add campaigns stream (DNA-9537)`. Checked by the gitlint `commit-msg`
   hook and CI `commitlint.yaml`. Merges use the PR title, so it lands in history. Never `--no-verify`.
 - **Pull requests: always raise them as draft** (`gh pr create --draft`), and only mark one
+- **Commits: one per stand-alone feature.** Release notes are generated from commits, so before you push, squash the branch until every commit would be accepted as its own PR: no noise commits (wip, fixup, typo, "address review"), no merge commits (rebase onto the default branch instead), no follow-ups that only correct, revert or extend another commit in the same PR (fold them in), and no commit that mixes unrelated features (split it). CodeRabbit enforces this on every PR with its "Commits are one per feature" pre-merge check in [.coderabbit.yaml](.coderabbit.yaml); main-to-release PRs are exempt.
   ready for review when the person you're working for says the work is done. Then follow
   **PR review flow** in [CONTEXT.md](CONTEXT.md) under **CI/CD**.
 - Changelogs: plugin-only changes go in that plugin's `CHANGELOG.md`; root tooling, CI and docs
