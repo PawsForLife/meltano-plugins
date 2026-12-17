@@ -29,3 +29,31 @@ reviews:
       enabled: true
     trufflehog:
       enabled: true
+  pre_merge_checks:
+    custom_checks:
+      - name: "Commits are one per feature"
+        mode: warning
+        instructions: |-
+          PASS, without further checks, when the PR's base branch is `release`:
+          a main-to-release PR only carries commits already reviewed into main.
+
+          Otherwise, first list every commit in this PR as its 7-character SHA
+          and the first line of its message, copied verbatim from git history.
+          If you cannot see the PR's individual commits, return Inconclusive and
+          say so.
+
+          FAIL when any commit is:
+          1. A noise commit: wip, fixup!, squash!, typo, "address review" or
+             similar.
+          2. A merge commit, including a merge of main into the branch. The
+             branch should be rebased onto main instead.
+          3. A follow-up that only corrects, reverts or extends another commit
+             in this same PR. Name the commit it belongs in.
+          4. A commit that mixes unrelated features. Name the parts to split.
+
+          A fix to code that is already on main is a stand-alone commit, not a
+          follow-up.
+
+          PASS only when each commit is a stand-alone change that would be
+          accepted as its own PR. For each failure, give the git commands to
+          fix it (for example `git rebase -i --autosquash main`).
