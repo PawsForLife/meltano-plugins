@@ -10,25 +10,33 @@ on:
       - "loaders/**"
       - ".github/**"
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       packages: ${{ steps.discover.outputs.packages }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
         with:
-          python-version: "3.14"
+          persist-credentials: false
 
       - name: Run plugin package discovery and set matrix output
         id: discover
         run: |
-          echo "packages<<EOF" >> "$GITHUB_OUTPUT"
-          python scripts/list_packages.py --json . >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
+          {
+            echo "packages<<EOF"
+            python3 scripts/list_packages.py --json .
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
   test:
     needs: discover
@@ -36,24 +44,23 @@ jobs:
       matrix: ${{ fromJson(needs.discover.outputs.packages) }}
       fail-fast: false
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: ${{ matrix.path }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
         with:
-          python-version: "3.14"
+          persist-credentials: false
 
-      - name: Install UV
-        uses: astral-sh/setup-uv@v8.3.2
+      # GitHub-hosted runners ship pipx but not uv.
+      - name: Install uv
+        run: pipx install uv
 
-      - name: Create venv and install dependencies
-        run: |
-          uv venv --python 3.14
-          uv sync --extra dev
+      - name: Install dependencies
+        run: uv sync --locked --extra dev
 
       - name: Ruff check
         run: uv run ruff check .

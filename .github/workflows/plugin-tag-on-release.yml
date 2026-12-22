@@ -6,48 +6,67 @@ on:
   push:
     branches: [release]
     paths:
+      - ".github/workflows/plugin-tag-on-release.yml"
       - "taps/**/pyproject.toml"
       - "loaders/**/pyproject.toml"
+
+permissions: {}
 
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     outputs:
       packages: ${{ steps.discover.outputs.packages }}
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.14"
+      - name: Fetch the commit before the push
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: git fetch --depth=1 origin "$BEFORE"
 
       - name: Run plugin package discovery and set matrix output
         id: discover
         run: |
-          echo "packages<<EOF" >> "$GITHUB_OUTPUT"
-          python scripts/list_packages.py --json . \
-            --git-before "${{ github.event.before }}" \
-            --git-after "${{ github.sha }}" \
-            >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
+          {
+            echo "packages<<EOF"
+            python3 scripts/list_packages.py --json . \
+              --git-before "${{ github.event.before }}" \
+              --git-after "${{ github.sha }}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
   tag:
     needs: discover
+    if: fromJson(needs.discover.outputs.packages).path[0] != null
     strategy:
       matrix: ${{ fromJson(needs.discover.outputs.packages) }}
       fail-fast: false
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
-      contents: write
+      contents: read
     steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Extract version and create tag
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           PLUGIN=$(echo "${{ matrix.path }}" | sed 's|.*/||')
           VERSION=$(python3 -c "
@@ -62,12 +81,11 @@ jobs:
             exit 1
           fi
           TAG="${PLUGIN}/v${VERSION}"
-          git fetch --tags
-          if git rev-parse "$TAG" >/dev/null 2>&1; then
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null; then
             echo "Tag $TAG already exists, skipping"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git tag -a "$TAG" -m "${PLUGIN} ${VERSION}"
-          git push origin "$TAG"
+          git push "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$TAG"

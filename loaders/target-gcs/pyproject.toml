@@ -3,7 +3,7 @@ name = "target-gcs"
 version = "4.0.0"
 description = "`target-gcs` is a Singer target for GCS, built with the Meltano SDK for Singer Targets."
 readme = "README.md"
-requires-python = ">=3.14,<4.0"
+requires-python = "~=3.14.0"
 license = { text = "Apache 2.0" }
 authors = [{ name = "Datateer Ops" }]
 keywords = ["ELT", "GCS"]

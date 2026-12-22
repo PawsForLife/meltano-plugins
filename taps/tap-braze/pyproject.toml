@@ -7,7 +7,7 @@ name = "tap-braze"
 version = "0.1.0"
 description = "Singer tap for Braze campaign and canvas details."
 readme = "README.md"
-requires-python = ">=3.14,<4"
+requires-python = "~=3.14.0"
 license = "Apache-2.0"
 dependencies = [
     "pydantic>=2.7,<3",

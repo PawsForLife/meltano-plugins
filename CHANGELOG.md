@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22
+
+### Changed
+
+- **GitHub workflows** — aligned to the data team workflow standards: `permissions: {}` with per-job grants, PR concurrency groups, job timeouts, default-depth checkouts with `persist-credentials: false`, and uv resolving Python from each plugin's `requires-python` (no `setup-python` or `setup-uv`). `plugin-tag-on-release.yml` pushes tags with a scoped GitHub App token and skips the tag job when no version changed. Action pins are locked in `.github/workflows/actions.lock`.
+- **Python** — every plugin sets `requires-python = "~=3.14.0"`.
+
 ## 2026-12-04
 
 ### Added
