@@ -2,19 +2,27 @@ name: Lint Commit Messages
 on:
   pull_request:
     branches: [main]
-permissions:
-  contents: read
-  pull-requests: read
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   commitlint:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
       - name: Generate relaxed commitlint config
         run: |
-          cat > $GITHUB_WORKSPACE/commitlint.config.mjs << 'EOF'
+          cat > "$GITHUB_WORKSPACE/commitlint.config.mjs" << 'EOF'
           const Configuration = {
             extends: ['@commitlint/config-conventional'],
             rules: {

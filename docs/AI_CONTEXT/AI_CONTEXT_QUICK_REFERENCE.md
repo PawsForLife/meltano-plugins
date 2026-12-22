@@ -27,8 +27,8 @@ Plugins are **custom** (not on Meltano Hub or PyPI). Install via Meltano by edit
 | Item | Value |
 |------|--------|
 | Language | Python |
-| restful-api-tap | `requires-python = ">=3.14"` |
-| target-gcs | `requires-python = ">=3.14,<4.0"` |
+| restful-api-tap | `requires-python = "~=3.14.0"` |
+| target-gcs | `requires-python = "~=3.14.0"` |
 | Package manager | **uv** (venv, sync deps) |
 | Linter / formatter | **Ruff** |
 | Type checker | **MyPy** |

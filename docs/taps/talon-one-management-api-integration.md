@@ -8,7 +8,7 @@
 
 - A Talon.One Management API key permitted to read campaigns and application events.
 - The Talon.One deployment base URL and Application ID.
-- Python 3.14 or later.
+- Python 3.14.
 
 ```bash
 pip install "git+https://github.com/PawsForLife/meltano-plugins.git#subdirectory=taps/tap-talon-one"
